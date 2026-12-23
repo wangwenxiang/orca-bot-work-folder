@@ -1,0 +1,98 @@
+{
+  "manifestVersion": 2,
+  "id": "bot-work-folder",
+  "publisher": "wangwenxiang",
+  "name": "Bot 工作目录一键直达",
+  "version": "2.0.0",
+  "description": "One-click Finder button & ⌘⌥O shortcut (~20ms) to open the active Orca Bot's dedicated folder on macOS. 毫秒级一键在 Finder 中打开当前 Bot 对应的资料目录（支持自定义总目录、自动新建与单 Bot 独立映射）。",
+  "author": {
+    "name": "Jay",
+    "url": "https://github.com/wangwenxiang"
+  },
+  "repository": "https://github.com/wangwenxiang/orca-bot-work-folder",
+  "homepage": "https://github.com/wangwenxiang/orca-bot-work-folder#readme",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Orca status bar Finder button and Settings UI for opening each Bot's dedicated folder in ~20ms on macOS"
+  },
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "rootDir",
+        "title": "默认总文件夹",
+        "description": "所有 Bot 默认都在这个总文件夹下打开各自的同名子目录（留空则在首次点击 Finder 时弹窗选择）。",
+        "type": "string",
+        "default": "~/Documents/orca-bots",
+        "placeholder": "~/Documents/orca-bots"
+      },
+      {
+        "key": "autoCreate",
+        "title": "子文件夹不存在时，自动帮我新建",
+        "description": "开启后，新加的 Bot 第一次点 Finder 会自动建好对应的专属文件夹并直接打开，不会报错。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "customMappings",
+        "title": "个别 Bot 单独指定目录（选填）",
+        "description": "如果某几个 Bot 不在总文件夹里，想直接打开现成的项目目录，一行写一个：Bot名 = 路径（支持显示名或英文目录名）。",
+        "type": "string",
+        "multiline": true,
+        "default": "",
+        "placeholder": "design-bot = ~/Projects/design-system\nops-bot = ~/Desktop/ops-notes"
+      }
+    ],
+    "commands": [
+      {
+        "id": "botFolder.openCurrent",
+        "title": "Bot 目录: 打开当前 Bot 的资料目录",
+        "when": "global"
+      },
+      {
+        "id": "botFolder.chooseRoot",
+        "title": "Bot 目录: 弹窗选择默认总文件夹…",
+        "when": "global"
+      },
+      {
+        "id": "botFolder.bindCurrentBot",
+        "title": "Bot 目录: 为当前 Bot 弹窗指定单独目录…",
+        "when": "global"
+      },
+      {
+        "id": "botFolder.openRoot",
+        "title": "Bot 目录: 打开默认总文件夹",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "open-finder",
+        "icon": "folder",
+        "text": "Finder",
+        "tooltip": "在 Finder 中打开当前 Bot 的资料目录 (⌘⌥O)",
+        "alignment": "left",
+        "command": "botFolder.openCurrent"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "botFolder.openCurrent",
+        "key": "Mod+Alt+O",
+        "when": "global"
+      }
+    ]
+  }
+}
